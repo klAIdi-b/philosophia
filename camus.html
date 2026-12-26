@@ -66,5 +66,16 @@
 </div>
 </article>
 </main>
+<aside class="famille" aria-label="Un site de la même famille"><style>
+.famille{max-width:1200px;margin:72px auto 32px;padding:0 20px}
+.famille a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center;background:var(--card,#fff);border:1px solid var(--line);border-radius:22px;padding:24px 26px;color:var(--ink);text-decoration:none}
+.famille i{display:grid;place-items:center;width:84px;height:84px;border-radius:18px;background:#1E5A43;color:#FFD84D;font:400 46px/1 var(--titre,"Titre",Georgia,serif)}
+.famille b{display:block;font:400 28px/1.15 var(--titre,"Titre",Georgia,serif);margin-bottom:6px}
+.famille p{margin:0;max-width:60ch;font-size:17px;line-height:1.5;color:var(--soft)}
+.famille span{font-weight:600;color:var(--nuit);text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+.famille a:hover{border-color:var(--nuit)}.famille a:focus-visible{outline:3px solid var(--nuit);outline-offset:3px}
+@media (max-width:640px){.famille{margin-top:48px}.famille a{grid-template-columns:56px minmax(0,1fr);gap:14px 16px;padding:20px}.famille i{width:56px;height:56px;font-size:32px;border-radius:14px}.famille b{font-size:25px;margin:0}.famille p,.famille span{grid-column:1/-1}.famille div{display:contents}.famille b{align-self:center}}
+@media print{.famille{display:none}}
+</style><a href="https://klaidi-b.github.io/oeconomia/"><i aria-hidden="true">Œ</i><div><b>Et l’argent, dans tout ça ?</b><p>Œconomia raconte les grandes idées de l’économie de la même manière, avec des portraits, des débats et des exercices.</p></div><span>Visiter Œconomia</span></a></aside>
 <script src="personnages.js"></script>
 </body></html>
