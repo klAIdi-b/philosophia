@@ -5,183 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Philosophia, la philosophie pour tout le monde</title>
 <meta name="robots" content="noindex">
+<link rel="stylesheet" href="sujet.css">
 <style>
-@font-face{font-family:"Geist";font-weight:100 900;src:url(polices/geist.woff2) format("woff2")}
-@font-face{font-family:"Titre";font-weight:400;src:url(polices/instrument-serif-romain.woff2) format("woff2")}
-:root{--paper:#F4F2ED;--paper-2:#E9E7E1;--card:#fff;--ink:#12131A;--soft:#5A5B68;--line:#DAD8D0;--nuit:#24366B;--nuit-soft:rgba(36,54,107,.09);
- --titre:"Titre",Georgia,serif;--corps:"Geist","Segoe UI",system-ui,sans-serif}
-*{box-sizing:border-box}
-html{font-synthesis:none}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--corps);-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:var(--titre);font-weight:400;margin:0;text-wrap:balance}
-p{margin:0}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--nuit);outline-offset:3px}
-.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
-.lien{color:var(--nuit);font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;display:inline-flex;align-items:center;min-height:44px}
-.etq{display:inline-block;background:var(--nuit);color:#fff;font:600 14px/1 var(--corps);padding:8px 12px;border-radius:8px;transform:rotate(-1.2deg)}
 
-/* Barre du haut */
-header{border-bottom:1px solid var(--line);background:var(--paper);position:relative;z-index:5}
-.barre{display:flex;align-items:center;gap:28px;min-height:64px}
-.nom{font:400 28px/1 var(--titre);color:var(--nuit)}
-nav{display:flex;gap:4px;flex:1}
-nav>div{position:relative}
-.menu{border:0;background:none;font-weight:600;font-size:15px;min-height:44px;padding:0 12px;border-radius:99px;display:flex;align-items:center;gap:7px;white-space:nowrap}
-.menu svg{transition:transform .2s}
-.menu[aria-expanded=true]{background:var(--nuit-soft);color:var(--nuit)}
-.menu[aria-expanded=true] svg{transform:rotate(180deg)}
-@media (hover:hover){.menu:hover{background:var(--nuit-soft)}}
-.volet{position:absolute;top:50px;left:0;width:310px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px;box-shadow:0 18px 40px rgba(18,19,26,.12)}
-.volet[hidden]{display:none}
-.volet a{display:block;padding:10px 12px;border-radius:12px}
-.volet a:hover{background:var(--nuit-soft)}
-.volet b{display:block;font-weight:600}
-.volet small{display:block;font-size:14px;line-height:1.4;color:var(--soft)}
-.rond{border:1px solid var(--line);background:var(--card);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
-.burger{display:none;border:1px solid var(--line);background:var(--card);border-radius:99px;min-height:44px;padding:0 18px;font-weight:600}
-
-/* Haut de page */
-.haut{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:64px;align-items:center;padding-top:56px;padding-bottom:64px}
-h1{font-size:clamp(44px,6.3vw,82px);line-height:1;letter-spacing:-.018em}
-h1 em{font-style:normal;color:var(--nuit)}
-.chapo{font-size:19px;line-height:1.55;max-width:34em;margin:22px 0 28px;color:#33343F}
-.bouton{display:inline-flex;align-items:center;min-height:54px;padding:0 26px;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;font-size:17px}
-.haut .bouton+.lien{margin-left:22px}
-
-/* Question du jour */
-.jour{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
-.jour .date{color:var(--soft);font-size:15px;margin:14px 0 4px}
-.jour h2{font-size:30px;line-height:1.14}
-.camps{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0 14px}
-.camp{padding:0;border:1px solid var(--line);background:var(--card);border-radius:16px;overflow:hidden;text-align:left;transition:transform .18s,border-color .18s}
-.camp svg{display:block;width:100%;height:auto}
-.camp span{display:block;padding:12px 14px 14px;line-height:1.35}
-.camp b{display:block;font-size:19px;font-weight:600}
-.camp small{font-size:15px;color:var(--soft)}
-@media (hover:hover){.camp:hover{transform:translateY(-3px);border-color:var(--nuit)}}
-.camp[aria-pressed=true]{border-color:var(--nuit);box-shadow:0 0 0 2px var(--nuit)}
-.reponse{font-size:17px;line-height:1.55}
-.reponse b{display:block;font-weight:600;color:var(--nuit)}
-.jour .bas{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px}
-
-/* Questions pour commencer */
-.titre-l{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:12px}
-.titre-l h2{font-size:38px;line-height:1.1}
-.questions{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;border-top:1px solid var(--line)}
-.questions a{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
-.questions h3{font-size:25px;line-height:1.18}
-.questions small{font-size:15px;color:var(--soft)}
-.questions svg{flex:none;color:var(--nuit);transition:transform .18s}
-@media (hover:hover){.questions a:hover h3{color:var(--nuit)}.questions a:hover svg{transform:translateX(4px)}}
-
-/* Avec ou sans Dieu */
-.fil{padding-top:72px}
-.fil .texte{max-width:46em;font-size:18px}
-.visages{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin:26px 0 14px}
-.visages a{display:block;line-height:1.35}
-.visages svg{display:block;width:100%;height:auto;border-radius:18px;margin-bottom:12px}
-.visages b{display:block;font-weight:600}
-.visages span{font-size:15px;color:var(--soft)}
-@media (hover:hover){.visages a:hover b{color:var(--nuit);text-decoration:underline;text-underline-offset:4px}}
-@media (max-width:980px){.visages{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:640px){.fil{padding-top:52px}.visages{grid-template-columns:1fr 1fr;gap:22px 14px}}
-
-/* En ce moment */
-.moment{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;padding-top:72px;padding-bottom:72px}
-.machine{background:var(--nuit);color:#fff;border-radius:22px;padding:34px;display:flex;flex-direction:column;align-items:flex-start}
-.machine h2,.dial h2{font-size:34px;line-height:1.12;margin:6px 0 12px}
-.machine h2{font-size:50px;line-height:1.06;margin:14px 0 18px}
-.machine p.t{font-size:19px}
-.genre{font-weight:600;font-size:15px}
-.machine p.t{max-width:36em;color:#E6E9F4;margin-bottom:22px}
-.machine .bouton{background:#fff;color:var(--nuit);margin-top:auto}
-.dial{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
-.duo{display:grid;grid-template-columns:1fr 1fr}
-.duo svg{display:block;width:100%;height:auto}
-.dial .d{padding:24px 28px 18px}
-.dial .genre{color:var(--nuit)}
-footer{border-top:1px solid var(--line);padding:22px 0;color:var(--soft);font-size:15px}
-
-@media (max-width:980px){.haut{grid-template-columns:1fr;gap:36px;padding-top:36px}.moment{grid-template-columns:1fr}}
-@media (max-width:820px){
- .barre{gap:10px;flex-wrap:wrap}.nom{flex:1}.burger{display:block}
- nav{display:none;flex:0 0 100%;flex-direction:column;padding-bottom:14px;order:5}
- nav.ouvert{display:flex}
- .menu{width:100%;justify-content:space-between;font-size:18px;min-height:52px;border-radius:12px}
- .volet{position:static;width:auto;border:0;box-shadow:none;background:none;padding:0 0 8px}
-}
-@media (max-width:640px){
- .haut{padding-top:28px;padding-bottom:48px;gap:30px}
- .chapo{font-size:17px;margin:16px 0 20px}
- .haut .bouton{width:100%;justify-content:center}.haut .bouton+.lien{margin:6px 0 0;width:100%;justify-content:center}
- .jour{padding:20px 18px}.jour h2{font-size:26px}.camps{gap:10px}
- .questions{grid-template-columns:1fr}.titre-l h2{font-size:32px}.questions h3{font-size:23px}
- .moment{padding-top:52px;padding-bottom:52px;gap:18px}.machine{padding:26px 22px}.machine h2,.dial h2{font-size:29px}.dial .d{padding:20px 22px 14px}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-dialog.chercher{border:0;border-radius:24px;padding:28px;width:min(680px,calc(100vw - 32px));max-height:calc(100dvh - 60px);margin:30px auto;background:var(--paper,#F4F2ED);color:#12131A;box-shadow:0 24px 70px #12131a55}dialog.chercher::backdrop{background:#12131a99}
-.chercher form{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:12px}.chercher label{font:400 32px/1.1 "Titre",Georgia,serif;color:#24366B}.chercher form button{font:600 16px "Geist",sans-serif;background:none;border:0;text-decoration:underline;text-underline-offset:4px;min-height:44px;cursor:pointer;color:#24366B}
-.chercher input{width:100%;box-sizing:border-box;font:400 19px "Geist",sans-serif;padding:14px 16px;border:1px solid #8C8B98;border-radius:14px;background:#fff;color:#12131A}.chercher :focus-visible{outline:3px solid #24366B;outline-offset:2px}.chercher p{margin:14px 0 4px;font-size:16px;color:#5A5B68}
-.res a{display:block;border-top:1px solid #DAD8D0;padding:14px 4px;text-decoration:none;color:#12131A}.res a:hover b{text-decoration:underline;text-underline-offset:4px}.res small{display:block;font-size:15px;color:#5A5B68}.res b{display:block;font-weight:600;color:#24366B}.res span{font-size:16px;line-height:1.45;display:block}
 </style>
+<!--h--><meta name="description" content="Des philosophes du monde entier y ont réfléchi avant nous, et ils sont rarement d’accord entre eux. On vous raconte ce qu’ils en pensaient, avec les mots de tous les jours."><meta property="og:title" content="Ces questions que tout le monde se pose"><meta property="og:description" content="Des philosophes du monde entier y ont réfléchi avant nous, et ils sont rarement d’accord entre eux. On vous raconte ce qu’ils en pensaient, avec les mots de tous les jours."><meta property="og:type" content="website"><meta property="og:locale" content="fr_CH"><meta name="theme-color" content="#F4F2ED">
+<link rel="icon" href="images/icone.svg" type="image/svg+xml"><link rel="stylesheet" href="interface.css"><script>try{document.documentElement.dataset.t=localStorage.getItem("taille")||"1"}catch(e){}</script><!--/h-->
 </head>
 <body>
-<header><div class="wrap barre">
-  <a class="nom" href="index.html">Philosophia</a>
-  <button class="burger" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav id="nav" aria-label="Rubriques"></nav>
-  <button class="rond" aria-label="Rechercher"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="7.5" cy="7.5" r="5"/><path d="M11.5 11.5L16 16"/></svg></button>
-</div></header>
-
-<main>
-<section class="wrap haut">
-  <div>
-    <h1>Ces <em>questions</em> que tout le monde se pose</h1>
-    <p class="chapo">Des philosophes du monde entier y ont réfléchi avant nous, et ils sont rarement d’accord entre eux. On vous raconte ce qu’ils en pensaient, avec les mots de tous les jours.</p>
-    <a class="bouton" href="quel-philosophe.html">Quel philosophe êtes-vous ?</a>
-    <a class="lien" href="#commencer">Commencer par une question</a>
-  </div>
-  <div class="jour">
-    <span class="etq">À vous de trancher</span>
-    <p class="date">La question du jour</p>
-    <h2>Votre ami se cache chez vous. L’homme qui veut le tuer frappe à la porte. Peut-on lui mentir ?</h2>
-    <div class="camps">
-      <button class="camp" data-c="oui" aria-pressed="false"><svg viewBox="0 0 160 160" data-p="constant" aria-hidden="true"></svg><span><b>Oui</b><small>avec Constant</small></span></button>
-      <button class="camp" data-c="non" aria-pressed="false"><svg viewBox="0 0 160 160" data-p="kant" aria-hidden="true"></svg><span><b>Non</b><small>avec Kant</small></span></button>
-    </div>
-    <p class="reponse" aria-live="polite">Choisissez votre camp, et l’autre vous répondra.</p>
-    <div class="bas"><a class="lien" href="peut-on-mentir.html">Lire leur désaccord</a><a class="lien" href="questions.html" id="autre">Autre question</a></div>
-  </div>
-</section>
-
-<section class="wrap" id="commencer">
-  <div class="titre-l"><h2>Des questions pour commencer</h2><a class="lien" href="questions.html">Toutes les questions</a></div>
-  <div class="questions" id="questions"></div>
-</section>
-
-<section class="wrap fil" id="dieu">
-  <div class="titre-l"><h2>Avec ou sans Dieu</h2><a class="lien" href="prouver-dieu.html">Peut-on prouver que Dieu existe ?</a></div>
-  <p class="texte">Les philosophes en ont fait des démonstrations, des procès et des plaisanteries. Certains croyaient, d’autres non, et beaucoup croyaient autrement que leurs voisins. En voici douze, à chacun de voir avec qui il s’entendrait.</p>
-  <div class="visages"><a href="epicure.html"><svg viewBox="0 0 160 160" data-p="epicure" aria-hidden="true"></svg><b>Épicure</b><span>Des dieux qui nous laissent tranquilles</span></a><a href="averroes.html"><svg viewBox="0 0 160 160" data-p="averroes" aria-hidden="true"></svg><b>Averroès</b><span>La foi et la raison ne se contredisent pas</span></a><a href="spinoza.html"><svg viewBox="0 0 160 160" data-p="spinoza" aria-hidden="true"></svg><b>Spinoza</b><span>Dieu et la nature ne font qu’un</span></a><a href="meslier.html"><svg viewBox="0 0 160 160" data-p="meslier" aria-hidden="true"></svg><b>Meslier</b><span>Un curé qui n’y croyait pas</span></a><a href="voltaire.html"><svg viewBox="0 0 160 160" data-p="voltaire" aria-hidden="true"></svg><b>Voltaire</b><span>Un Dieu, mais sans les prêtres</span></a><a href="rousseau.html"><svg viewBox="0 0 160 160" data-p="rousseau" aria-hidden="true"></svg><b>Rousseau</b><span>Un Dieu que l’on sent</span></a><a href="diderot.html"><svg viewBox="0 0 160 160" data-p="diderot" aria-hidden="true"></svg><b>Diderot</b><span>La nature suffit</span></a><a href="holbach.html"><svg viewBox="0 0 160 160" data-p="holbach" aria-hidden="true"></svg><b>D’Holbach</b><span>Les dieux sont nés de la peur</span></a><a href="kant.html"><svg viewBox="0 0 160 160" data-p="kant" aria-hidden="true"></svg><b>Kant</b><span>On ne peut pas le savoir, on peut l’espérer</span></a><a href="feuerbach.html"><svg viewBox="0 0 160 160" data-p="feuerbach" aria-hidden="true"></svg><b>Feuerbach</b><span>Nous l’avons fait à notre image</span></a><a href="nietzsche.html"><svg viewBox="0 0 160 160" data-p="nietzsche" aria-hidden="true"></svg><b>Nietzsche</b><span>Dieu est mort, et maintenant ?</span></a><a href="russell.html"><svg viewBox="0 0 160 160" data-p="russell" aria-hidden="true"></svg><b>Russell</b><span>Une théière, et pas de preuve</span></a></div>
-</section>
-
-<section class="wrap moment">
-  <div class="machine">
-    <span class="genre">Expérience de pensée</span>
-    <h2>Une machine vous promet la vie de vos rêves. Vous y entrez ?</h2>
-    <p class="t">Une fois branché, on oublie que tout est inventé : les amis, les voyages et les succès paraissent réels. Le philosophe américain Robert Nozick a imaginé cette machine en 1974, et il pensait que la plupart d’entre nous refuseraient d’y entrer. Reste à savoir pourquoi.</p>
-    <a class="bouton" href="machine-a-experiences.html">Faire l’expérience</a>
-  </div>
-  <div class="dial">
-    <div class="duo"><svg viewBox="0 0 160 160" data-p="socrate" aria-hidden="true"></svg><svg viewBox="0 0 160 160" data-p="confucius" aria-hidden="true"></svg></div>
-    <div class="d"><span class="genre">Dialogue imaginaire</span>
-    <h2>Socrate rencontre Confucius</h2>
-    <p>Peut-on apprendre à devenir quelqu’un de bien ? Ils ne se sont jamais croisés, mais chacun y a réfléchi toute sa vie.</p>
-    <a class="lien" href="socrate-et-confucius.html">Lire le dialogue</a></div>
-  </div>
-</section>
+<header class="ht"><a class="evit" href="#contenu">Aller au contenu</a><div class="barre"><a class="nom" href="index.html">Philosophia</a>
+<nav class="mn" id="mn" aria-label="Rubriques"><div><button type="button" class="menu" aria-expanded="false" aria-controls="v-q">Les questions<svg width="11" height="7" viewBox="0 0 11 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1.500 1.500l4 4 4-4"/></svg></button><div class="volet v-q" id="v-q" hidden><a href="theme-dieu.html"><b>Dieu et la religion</b><small>Croire, douter, s’en passer</small></a><a href="theme-mort.html"><b>La mort et le sens de la vie</b><small>Vieillir, espérer, recommencer</small></a><a href="theme-liberte.html"><b>La liberté et le moi</b><small>Choisir, changer, être soi</small></a><a href="theme-morale.html"><b>Bien agir</b><small>Mentir, pardonner, protéger</small></a><a href="theme-justice.html"><b>La loi et la justice</b><small>Obéir, partager, gouverner</small></a><a href="theme-autres.html"><b>L’amour et les autres</b><small>Aimer, rire, se fâcher</small></a><a href="theme-bonheur.html"><b>Le bonheur et le travail</b><small>Désirer, réussir, se reposer</small></a><a href="theme-verite.html"><b>La vérité et la pensée</b><small>Douter, savoir, juger</small></a><a href="questions.html"><b>Toutes les questions</b><small>Les dix-sept, rangées par thème</small></a></div></div><div><button type="button" class="menu" aria-expanded="false" aria-controls="v-p">Les philosophes<svg width="11" height="7" viewBox="0 0 11 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1.500 1.500l4 4 4-4"/></svg></button><div class="volet v-p" id="v-p" hidden><a href="portraits.html"><b>Portraits</b><small>Leur vie et leurs idées</small></a><a href="courants.html"><b>Les courants de pensée</b><small>Stoïciens, sceptiques, existentialistes</small></a><a href="histoire.html"><b>L’histoire des idées</b><small>De l’Antiquité à aujourd’hui</small></a></div></div><div><button type="button" class="menu" aria-expanded="false" aria-controls="v-l">Lire et comprendre<svg width="11" height="7" viewBox="0 0 11 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1.500 1.500l4 4 4-4"/></svg></button><div class="volet v-l" id="v-l" hidden><a href="textes.html"><b>Textes commentés</b><small>Des pages célèbres, lues pas à pas</small></a><a href="socrate-et-confucius.html"><b>Dialogue imaginaire</b><small>Socrate rencontre Confucius</small></a><a href="mots.html"><b>Les mots de la philosophie</b><small>Expliqués avec des mots simples</small></a></div></div><div><button type="button" class="menu" aria-expanded="false" aria-controls="v-j">À vous de penser<svg width="11" height="7" viewBox="0 0 11 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1.500 1.500l4 4 4-4"/></svg></button><div class="volet v-j" id="v-j" hidden><a href="dilemmes.html"><b>Dilemmes</b><small>Choisir, puis lire l’autre camp</small></a><a href="machine-a-experiences.html"><b>Expérience de pensée</b><small>La machine qui promet le bonheur</small></a><a href="quel-philosophe.html"><b>Quel philosophe êtes-vous ?</b><small>Un test de quelques minutes</small></a></div></div></nav>
+<div class="outils"><button type="button" class="rnd rond" aria-label="Rechercher"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="7.500" cy="7.500" r="5"/><path d="M11.500 11.500L16 16"/></svg></button><button type="button" class="burger" aria-expanded="false" aria-controls="mn">Menu</button></div></div></header>
+<main class="ac" id="contenu" tabindex="-1">
+<section class="haut"><div>
+<h1>Ces <em>questions</em> que tout le monde se pose</h1>
+<p class="chapo">Des philosophes du monde entier y ont réfléchi avant nous, et ils sont rarement d’accord entre eux. On vous raconte ce qu’ils en pensaient, avec les mots de tous les jours.</p>
+<p class="act"><a class="bouton" href="#themes">Choisir un thème</a><a class="lien" href="quel-philosophe.html">Quel philosophe êtes-vous ?</a></p></div>
+<div class="jour"><span class="etq">À vous de trancher</span><h2>Votre ami se cache chez vous. L’homme qui veut le tuer frappe à la porte. Peut-on lui mentir ?</h2>
+<div class="camps"><button type="button" class="camp" aria-pressed="false"><svg viewBox="0 0 160 160" data-p="constant" aria-hidden="true"></svg><span><b>Oui</b><small>avec Constant</small></span></button><button type="button" class="camp" aria-pressed="false"><svg viewBox="0 0 160 160" data-p="kant" aria-hidden="true"></svg><span><b>Non</b><small>avec Kant</small></span></button></div>
+<p class="reponse" aria-live="polite">Choisissez votre camp, et l’autre vous répondra.</p>
+<div class="bas"><a class="lien" id="suite" href="peut-on-mentir.html">Lire leur désaccord</a><button type="button" class="lien" id="autre">Autre question</button></div></div></section>
+<section class="bl" id="themes"><div class="titre-l"><h2>Par où voulez-vous entrer ?</h2><a class="lien" href="questions.html">Toutes les questions</a></div>
+<div class="thm"><a href="theme-dieu.html" style="--ac:#F6E3B4"><img src="images/prouver-dieu.svg" width="340" height="320" alt="" loading="lazy"><span><b>Dieu et la religion</b><small>Croire, douter, s’en passer</small></span></a><a href="theme-mort.html" style="--ac:#D9DDF3"><img src="images/peur-de-la-mort.svg" width="340" height="320" alt="" loading="lazy"><span><b>La mort et le sens de la vie</b><small>Vieillir, espérer, recommencer</small></span></a><a href="theme-liberte.html" style="--ac:#CFE6DC"><img src="images/suis-je-libre.svg" width="340" height="320" alt="" loading="lazy"><span><b>La liberté et le moi</b><small>Choisir, changer, être soi</small></span></a><a href="theme-morale.html" style="--ac:#F7D3C4"><img src="images/peut-on-mentir.svg" width="340" height="320" alt="" loading="lazy"><span><b>Bien agir</b><small>Mentir, pardonner, protéger</small></span></a><a href="theme-justice.html" style="--ac:#DCE4C4"><img src="images/obeir-a-la-loi.svg" width="340" height="320" alt="" loading="lazy"><span><b>La loi et la justice</b><small>Obéir, partager, gouverner</small></span></a><a href="theme-autres.html" style="--ac:#F5D5DC"><img src="images/choisit-on-qui-l-on-aime.svg" width="340" height="320" alt="" loading="lazy"><span><b>L’amour et les autres</b><small>Aimer, rire, se fâcher</small></span></a><a href="theme-bonheur.html" style="--ac:#FBE0B5"><img src="images/le-travail-rend-il-heureux.svg" width="340" height="320" alt="" loading="lazy"><span><b>Le bonheur et le travail</b><small>Désirer, réussir, se reposer</small></span></a><a href="theme-verite.html" style="--ac:#CFE3EF"><img src="images/une-machine-peut-elle-penser.svg" width="340" height="320" alt="" loading="lazy"><span><b>La vérité et la pensée</b><small>Douter, savoir, juger</small></span></a></div></section>
+<section class="bl" id="dieu"><div class="titre-l"><h2>Avec ou sans Dieu</h2><a class="lien" href="theme-dieu.html">Tout le thème</a></div>
+<p class="texte">Les philosophes en ont fait des démonstrations, des procès et des plaisanteries. Certains croyaient, d’autres non, et beaucoup croyaient autrement que leurs voisins. En voici douze, à chacun de voir avec qui il s’entendrait.</p>
+<div class="gens six"><a href="epicure.html"><svg viewBox="0 0 160 160" data-p="epicure" aria-hidden="true"></svg><b>Épicure</b><span>Des dieux qui nous laissent tranquilles</span></a><a href="averroes.html"><svg viewBox="0 0 160 160" data-p="averroes" aria-hidden="true"></svg><b>Averroès</b><span>La foi et la raison ne se contredisent pas</span></a><a href="pascal.html"><svg viewBox="0 0 160 160" data-p="pascal" aria-hidden="true"></svg><b>Blaise Pascal</b><span>Mieux vaut parier que Dieu existe</span></a><a href="spinoza.html"><svg viewBox="0 0 160 160" data-p="spinoza" aria-hidden="true"></svg><b>Baruch Spinoza</b><span>Dieu et la nature ne font qu’un</span></a><a href="meslier.html"><svg viewBox="0 0 160 160" data-p="meslier" aria-hidden="true"></svg><b>Jean Meslier</b><span>Un curé qui n’y croyait pas</span></a><a href="voltaire.html"><svg viewBox="0 0 160 160" data-p="voltaire" aria-hidden="true"></svg><b>Voltaire</b><span>Un Dieu, mais sans les prêtres</span></a><a href="rousseau.html"><svg viewBox="0 0 160 160" data-p="rousseau" aria-hidden="true"></svg><b>Jean-Jacques Rousseau</b><span>Un Dieu que l’on sent</span></a><a href="holbach.html"><svg viewBox="0 0 160 160" data-p="holbach" aria-hidden="true"></svg><b>Le baron d’Holbach</b><span>Les dieux sont nés de la peur</span></a><a href="kant.html"><svg viewBox="0 0 160 160" data-p="kant" aria-hidden="true"></svg><b>Emmanuel Kant</b><span>On ne peut pas le savoir, on peut l’espérer</span></a><a href="feuerbach.html"><svg viewBox="0 0 160 160" data-p="feuerbach" aria-hidden="true"></svg><b>Ludwig Feuerbach</b><span>Nous l’avons fait à notre image</span></a><a href="nietzsche.html"><svg viewBox="0 0 160 160" data-p="nietzsche" aria-hidden="true"></svg><b>Friedrich Nietzsche</b><span>Dieu est mort, et maintenant ?</span></a><a href="russell.html"><svg viewBox="0 0 160 160" data-p="russell" aria-hidden="true"></svg><b>Bertrand Russell</b><span>Une théière, et pas de preuve</span></a></div></section>
+<section class="bl moment"><div class="machine"><span class="genre">Expérience de pensée</span><h2>Une machine vous promet la vie de vos rêves. Vous y entrez ?</h2>
+<p class="t">Une fois branché, on oublie que tout est inventé : les amis, les voyages et les succès paraissent réels. Le philosophe américain Robert Nozick a imaginé cette machine en 1974, et il pensait que la plupart d’entre nous refuseraient d’y entrer. Reste à savoir pourquoi.</p><a class="bouton" href="machine-a-experiences.html">Faire l’expérience</a></div>
+<a class="ct" href="dilemmes.html#tramway"><span class="vis"><span class="faces n2"><svg viewBox="0 0 160 160" preserveAspectRatio="xMidYMid slice" data-p="kant" aria-hidden="true"></svg><svg viewBox="0 0 160 160" preserveAspectRatio="xMidYMid slice" data-p="mill" aria-hidden="true"></svg></span></span><span class="tx"><small>Neuf dilemmes</small><h2>Le tramway</h2><span class="ph">Un tramway sans freins fonce vers cinq ouvriers qui ne l’ont pas vu.</span></span></a></section>
 </main>
 <aside class="famille" aria-label="Un site de la même famille"><style>
 .famille{max-width:1200px;margin:72px auto 32px;padding:0 20px}
@@ -194,34 +45,14 @@ dialog.chercher{border:0;border-radius:24px;padding:28px;width:min(680px,calc(10
 @media (max-width:640px){.famille{margin-top:48px}.famille a{grid-template-columns:56px minmax(0,1fr);gap:14px 16px;padding:20px}.famille i{width:56px;height:56px;font-size:32px;border-radius:14px}.famille b{font-size:25px;margin:0}.famille p,.famille span{grid-column:1/-1}.famille div{display:contents}.famille b{align-self:center}}
 @media print{.famille{display:none}}
 </style><a href="https://klaidi-b.github.io/oeconomia/"><i aria-hidden="true">Œ</i><div><b>Et l’argent, dans tout ça ?</b><p>Œconomia raconte les grandes idées de l’économie de la même manière, avec des portraits, des débats et des exercices.</p></div><span>Visiter Œconomia</span></a></aside>
-<footer><div class="wrap">Le site est en construction. Il s’agrandit peu à peu.</div></footer>
-
+<footer><div class="pd"><div class="pd-n"><a class="nom" href="index.html">Philosophia</a><p>La philosophie pour tout le monde, avec les mots de tous les jours.</p></div><nav aria-label="Les questions"><b>Les questions</b><a href="theme-dieu.html">Dieu et la religion</a><a href="theme-mort.html">La mort et le sens de la vie</a><a href="theme-liberte.html">La liberté et le moi</a><a href="theme-morale.html">Bien agir</a><a href="theme-justice.html">La loi et la justice</a><a href="theme-autres.html">L’amour et les autres</a><a href="theme-bonheur.html">Le bonheur et le travail</a><a href="theme-verite.html">La vérité et la pensée</a><a href="questions.html">Toutes les questions</a></nav><nav aria-label="Les philosophes"><b>Les philosophes</b><a href="portraits.html">Portraits</a><a href="courants.html">Les courants de pensée</a><a href="histoire.html">L’histoire des idées</a></nav><nav aria-label="Lire et comprendre"><b>Lire et comprendre</b><a href="textes.html">Textes commentés</a><a href="socrate-et-confucius.html">Dialogue imaginaire</a><a href="mots.html">Les mots de la philosophie</a></nav><nav aria-label="À vous de penser"><b>À vous de penser</b><a href="dilemmes.html">Dilemmes</a><a href="machine-a-experiences.html">Expérience de pensée</a><a href="quel-philosophe.html">Quel philosophe êtes-vous ?</a></nav><p class="etat">Le site est en construction. Il s’agrandit peu à peu.</p></div></footer>
 <script src="personnages.js"></script>
-<script src="recherche.js"></script>
 <script>
-
-const MENUS=[
- ["Les questions",[["La vie courante","Mentir, obéir, vivre avec les autres","questions.html#courante"],["Les grandes questions","La liberté, la mort, Dieu","questions.html#grandes"]]],
- ["Les philosophes",[["Portraits","Leur vie et leurs idées","portraits.html"],["Dialogues imaginaires","Des rencontres qui n’ont jamais eu lieu","socrate-et-confucius.html"],["Les courants de pensée","Stoïciens, sceptiques, existentialistes","courants.html"]]],
- ["Les idées",[["Les mots de la philosophie","Expliqués avec des mots simples","mots.html"],["L’histoire des idées","De l’Antiquité à aujourd’hui","histoire.html"],["Textes commentés","Des pages célèbres, lues pas à pas","textes.html"]]],
- ["À vous de penser",[["Dilemmes","Choisir, puis lire l’autre camp","dilemmes.html"],["Expériences de pensée","Des histoires impossibles qui font réfléchir","machine-a-experiences.html"],["Quel philosophe êtes-vous ?","Un test de quelques minutes","quel-philosophe.html"]]]
-];
-const nav=document.getElementById("nav");
-nav.innerHTML=MENUS.map(([n,r],i)=>`<div><button class="menu" aria-expanded="false" aria-controls="v${i}">${n}<svg width="11" height="7" viewBox="0 0 11 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1.5 1.500l4 4 4-4"/></svg></button><div class="volet" id="v${i}" hidden>${r.map(([t,d,l])=>`<a href="${l||"#"}"><b>${t}</b><small>${d}</small></a>`).join("")}</div></div>`).join("");
-const fermer=(sauf)=>nav.querySelectorAll(".menu").forEach(b=>{if(b!==sauf){b.setAttribute("aria-expanded","false");b.nextElementSibling.hidden=true}});
-nav.addEventListener("click",e=>{const b=e.target.closest(".menu");if(!b)return;const o=b.getAttribute("aria-expanded")==="true";fermer(b);b.setAttribute("aria-expanded",String(!o));b.nextElementSibling.hidden=o});
-document.addEventListener("click",e=>{if(!e.target.closest("nav"))fermer()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")fermer()});
-const bg=document.querySelector(".burger");
-bg.onclick=()=>{const o=nav.classList.toggle("ouvert");bg.setAttribute("aria-expanded",String(o));bg.textContent=o?"Fermer":"Menu"};
-
-const QUESTIONS=[["Suis-je vraiment libre de mes choix ?","avec Spinoza et Sartre","suis-je-libre.html"],["Choisit-on qui l’on aime ?","avec Platon, Stendhal et Descartes","choisit-on-qui-l-on-aime.html"],["Une machine peut-elle penser ?","avec Descartes, Turing et Searle","une-machine-peut-elle-penser.html"],["Faut-il avoir peur de la mort ?","avec Épicure et Montaigne","peur-de-la-mort.html"],["Peut-on manger les animaux ?","avec Plutarque, Kant et Bentham","peut-on-manger-les-animaux.html"],["Peut-on être bon sans croire en Dieu ?","avec Voltaire, d’Holbach et Nietzsche","bon-sans-dieu.html"]];
-document.getElementById("questions").innerHTML=QUESTIONS.map(([q,a,l])=>`<a href="${l||"#"}"><span><h3>${q}</h3><small>${a}</small></span><svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h17M12.5 1.500L18 7l-5.5 5.5"/></svg></a>`).join("");
-
-document.getElementById("autre").href=(t=>t[Math.floor(Math.random()*t.length)])(["peut-on-mentir.html","heureux-sans-amis.html","obeir-a-la-loi.html","choisit-on-qui-l-on-aime.html","peut-on-discuter-des-gouts.html","peut-on-manger-les-animaux.html","une-machine-peut-elle-penser.html","faut-il-tout-pardonner.html","peut-on-rire-de-tout.html","le-travail-rend-il-heureux.html","suis-je-libre.html","peur-de-la-mort.html","la-meme-personne.html","bon-sans-dieu.html","prouver-dieu.html","pourquoi-le-mal-existe-t-il.html","la-vie-a-t-elle-un-sens.html"]);
-const REP={oui:["Kant vous répond","Si chacun ment dès qu’il pense avoir une bonne raison, on ne peut plus se fier à la parole de personne. Dire la vérité est un devoir envers tout le monde, même envers cet homme."],
- non:["Constant vous répond","On doit la vérité à celui qui y a droit. Or un homme venu tuer votre ami n’a aucun droit à une vérité qui lui servira à nuire."]};
-document.querySelectorAll(".camp").forEach(b=>b.onclick=()=>{document.querySelectorAll(".camp").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));const[r,t]=REP[b.dataset.c];document.querySelector(".reponse").innerHTML=`<b>${r}</b>${t}`});
-document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener("click",e=>e.preventDefault()));
+const JOUR=[{"q":"Votre ami se cache chez vous. L’homme qui veut le tuer frappe à la porte. Peut-on lui mentir ?","l":"peut-on-mentir.html","c":[{"k":"constant","a":"Constant","r":"On doit la vérité à celui qui y a droit. Or un homme venu tuer votre ami n’a aucun droit à une vérité qui lui servira à nuire."},{"k":"kant","a":"Kant","r":"Si chacun ment dès qu’il pense avoir une bonne raison, on ne peut plus se fier à la parole de personne. Dire la vérité est un devoir envers tout le monde, même envers cet homme."}]},{"q":"Il est trois heures du matin, et vous reprenez du gâteau. Est-ce vous qui avez choisi ?","l":"suis-je-libre.html","c":[{"k":"sartre","a":"Sartre","r":"Vous auriez pu fermer le frigo. Dire que c’était plus fort que vous, c’est encore une manière de choisir, avec une excuse en plus."},{"k":"spinoza","a":"Spinoza","r":"Vous connaissez votre envie, mais vous ignorez d’où elle vient. Une pierre lancée en l’air, si elle pouvait penser, croirait aussi qu’elle a décidé de voler."}]},{"q":"Une machine répond si bien que vous la prenez pour quelqu’un. Pense-t-elle ?","l":"une-machine-peut-elle-penser.html","c":[{"k":"turing","a":"Turing","r":"Vous ne voyez pas non plus les pensées de votre voisin. Vous lui faites confiance parce qu’il répond comme quelqu’un qui pense, alors pourquoi refuser la même politesse à la machine ?"},{"k":"searle","a":"Searle","r":"On peut répondre en chinois en suivant un mode d’emploi, sans comprendre un seul mot. La machine range des signes, et elle ne sait pas de quoi ils parlent."}]},{"q":"Une loi vous paraît injuste. Faut-il lui obéir quand même ?","l":"obeir-a-la-loi.html","c":[{"k":"socrate","a":"Socrate","r":"Vous avez vécu toute votre vie sous la protection de ces lois. Si chacun garde celles qui lui plaisent, que restera-t-il de la cité ?"},{"k":"thoreau","a":"Thoreau","r":"Si la loi vous demande d’être l’instrument d’une injustice, alors désobéissez. On peut très bien passer une nuit en prison avec la conscience tranquille."}]},{"q":"Personne ne saura jamais ce que vous avez fait, et vous ne croyez pas en Dieu. Serez-vous honnête ?","l":"bon-sans-dieu.html","c":[{"k":"bayle","a":"Bayle","r":"Regardez comment les gens vivent. Beaucoup de croyants se conduisent mal, et un athée peut très bien tenir à son honneur et à ses amis."},{"k":"voltaire","a":"Voltaire","r":"Je préfère que mon tailleur et mon valet croient en Dieu, car j’imagine que je serai moins volé. Un juge qui voit tout rend bien des services."}]}];let n=Math.floor(Date.now()/864e5)%JOUR.length;
+const jr=document.querySelector(".jour"),cs=[...jr.querySelectorAll(".camp")],rp=jr.querySelector(".reponse");
+const poser=()=>{const x=JOUR[n];jr.querySelector("h2").textContent=x.q;document.getElementById("suite").href=x.l;rp.textContent="Choisissez votre camp, et l’autre vous répondra.";cs.forEach((b,i)=>{b.setAttribute("aria-pressed","false");b.querySelector("svg").innerHTML=DESSINS[x.c[i].k];b.querySelector("small").textContent="avec "+x.c[i].a})};
+cs.forEach((b,i)=>b.onclick=()=>{cs.forEach(y=>y.setAttribute("aria-pressed",String(y===b)));const o=JOUR[n].c[1-i];rp.innerHTML="<b>"+o.a+" vous répond</b>"+o.r});
+document.getElementById("autre").onclick=()=>{n=(n+1)%JOUR.length;poser()};poser();
 </script>
+<!--s--><script src="recherche.js" defer></script><script src="site.js" defer></script><!--/s-->
 </body></html>
