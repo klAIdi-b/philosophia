@@ -83,3 +83,14 @@ dialog.chercher{border:0;border-radius:24px;padding:28px;width:min(680px,calc(10
 .haut{padding-top:28px;gap:30px}.haut .chapo{font-size:18px;margin:16px 0 20px}.act .bouton{width:100%}.jour{padding:20px 18px}.jour h2{font-size:26px}.ac .gens.six,.th .gens{grid-template-columns:1fr 1fr;gap:22px 14px}.machine{padding:26px 22px}.machine h2{font-size:32px}.sq>h2{font-size:34px}.pd{grid-template-columns:1fr 1fr}.pd nav a{padding:9px 0}.page>.fil-a{margin-top:-12px}.filtre{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px 20px;padding:4px 20px}.filtre button{flex:none}.filtre p{display:none}}
 @media print{.ht,.fil-a,.somm,.b-somm,.sq,footer,.bulle{display:none!important}body{background:#fff;font-size:12pt}article{max-width:none}}
 @media (max-width:640px){.ac .gens.six{display:flex;gap:14px;overflow-x:auto;margin:0 -20px;padding:4px 20px 12px;scroll-snap-type:x proximity;scroll-padding-left:20px}.ac .gens.six a{flex:0 0 148px;scroll-snap-align:start}}
+
+/* prise de position dans les questions */
+.avis{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 28px 24px;margin:44px 0 52px}.avis[hidden]{display:none}.avis p{margin:0}
+.avis .etq{margin-bottom:16px}.avis .av-q{font:400 30px/1.18 var(--titre);text-wrap:balance}
+.av-l{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 18px}
+.av-b{font:600 17px/1.35 var(--corps);text-align:left;min-height:56px;padding:13px 18px;border:2px solid var(--nuit);border-radius:14px;background:var(--card);color:var(--nuit);cursor:pointer}
+.av-b:hover{background:#E9ECF6}.av-b[aria-pressed=true]{background:var(--nuit);color:#fff}.av-b:focus-visible{outline:3px solid var(--nuit);outline-offset:3px}
+.avis .av-n{font-size:16px;line-height:1.5;color:var(--soft)}.av-p{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:start;margin-bottom:14px}.av-p svg{width:72px;height:72px;border-radius:14px}
+.av-p b,.av-t{display:block;font-weight:600;line-height:1.35;margin-bottom:4px}.av-r>p:not(.av-n){margin-bottom:14px}
+@media (max-width:640px){.avis{padding:20px 18px;margin:34px 0 40px}.avis .av-q{font-size:26px}.av-l{grid-template-columns:1fr}.av-p{grid-template-columns:52px minmax(0,1fr);gap:12px}.av-p svg{width:52px;height:52px;border-radius:11px}}
+@media print{.avis{display:none}}
