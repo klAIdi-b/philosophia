@@ -1,4 +1,4 @@
-// Chaque réponse : [texte, philosophe le plus proche (3 points), philosophe voisin (1 point)]
+// Chaque réponse : [texte, philosophe le plus proche (3 points), deuxième philosophe (1 point)]
 const TEST=[
 ["À la caisse, on vous rend vingt francs de trop. Personne n’a rien vu.",[
  ["Je les rends, car si chacun les gardait, on ne pourrait plus se fier à personne.","kant","descartes"],
@@ -66,7 +66,7 @@ if(typeof module!=="undefined")module.exports={TEST,PHILO,compter};
 else(()=>{
 const NB=s=>s.replace(/« /g,"«\u00a0").replace(/ »/g,"\u00a0»").replace(/ :(?=\s|$)/g,"\u00a0:").replace(/ ([?!;])/g,"\u202f$1");
 const boite=document.getElementById("jeu"),suite=document.getElementById("suite"),dessin=k=>`<svg viewBox="0 0 160 160" aria-hidden="true">${DESSINS[k]}</svg>`;
-let rep,ordre;
+let rep,ordre,issue;
 const melange=n=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const debut=()=>{rep=[];ordre=TEST.map(q=>melange(q[1].length))};
 const placer=()=>{boite.querySelector("h2").focus({preventScroll:true});const y=boite.getBoundingClientRect().top;if(y<0||y>innerHeight*.5)boite.scrollIntoView({block:"start"})};
@@ -76,11 +76,48 @@ function question(premier){
  if(!premier)placer()}
 function resultat(){
  const c=compter(rep),[k,s]=c[0],[n,t,adv,mot]=PHILO[k],[k2,s2]=c.slice(1).find(x=>x[0]!==adv);
- boite.innerHTML=`<p class="etape">Votre résultat</p><div class="gagne">${dessin(k)}<div><h2 tabindex="-1">Vous vous entendriez bien avec ${n}</h2></div></div><p>${NB(t)}</p><div class="voisins"><div>${dessin(k2)}<p><b>${s===s2?"À égalité, ou presque, avec":"Vous n’êtes pas loin non plus de"} ${PHILO[k2][0]}</b><a href="${k2}.html">Lire son portrait</a></p></div><div>${dessin(adv)}<p><b>La discussion serait plus animée avec ${PHILO[adv][0]}</b>${NB(mot)}</p></div></div><div class="choix"><a class="btn" href="${k}.html">Lire le portrait de ${n}</a><button type="button" class="leger" data-encore>Recommencer</button></div>`;
+ boite.innerHTML=`<p class="etape">Votre résultat</p><div class="gagne">${dessin(k)}<div><h2 tabindex="-1">Vous vous entendriez bien avec ${n}</h2></div></div><p>${NB(t)}</p><div class="voisins"><div>${dessin(k2)}<p><b>${s===s2?"À égalité, ou presque, avec":"Vous n’êtes pas loin non plus de"} ${PHILO[k2][0]}</b><a href="${k2}.html">Lire son portrait</a></p></div><div>${dessin(adv)}<p><b>La discussion serait plus animée avec ${PHILO[adv][0]}</b>${NB(mot)}</p></div></div><div class="choix"><button type="button" data-partager>Partager mon résultat</button><a class="btn" href="${k}.html">Lire le portrait ${de(n)}</a><button type="button" class="leger" data-encore>Recommencer</button></div>`;
  document.getElementById("detail").innerHTML=rep.map((r,i)=>`<li><b>${NB(TEST[i][0])}</b><span>${NB("« "+TEST[i][1][r][0]+" »")}</span><small>Une réponse assez proche de <a href="${TEST[i][1][r][1]}.html">${PHILO[TEST[i][1][r][1]][0]}</a></small></li>`).join("");
- suite.hidden=false;placer()}
+ issue=[k,k2,adv];suite.hidden=false;placer()}
+/* Partage du résultat, comme sur Œconomia : une image 1080 × 1350 dessinée ici, rien n’est envoyé */
+const LIEN="https://klaidi-b.github.io/philosophia/quel-philosophe.html",TITRE='"Titre",Georgia,serif',CORPS='"Geist",system-ui,sans-serif';
+const de=n=>(/^[AEIOUÉÈ]/.test(n)?"d’":"de ")+n;
+const portrait=k=>new Promise((ok,non)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=non;im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="660" height="660" viewBox="0 0 160 160">${DESSINS[k]}</svg>`)});
+async function dessiner(cv,k,k2,adv){
+ cv.width=1080;cv.height=1350;
+ await Promise.all(["400 74px "+TITRE,"600 40px "+CORPS].map(f=>document.fonts.load(f).catch(()=>0)));
+ const im=await portrait(k),x=cv.getContext("2d");
+ const ecrire=(t,X,Y,f,c)=>{x.font=f;x.fillStyle=c;x.fillText(t,X,Y)};
+ const ajuster=(t,Y,max,c)=>{do{x.font=`400 ${max}px ${TITRE}`;max-=2}while(x.measureText(t).width>940&&max>30);x.fillStyle=c;x.fillText(t,70,Y)};
+ x.fillStyle="#F4F2ED";x.fillRect(0,0,1080,1350);
+ ecrire("Philosophia",70,122,"400 62px "+TITRE,"#24366B");
+ ecrire("Je m’entendrais bien avec",70,235,"500 44px "+CORPS,"#12131A");
+ ajuster(PHILO[k][0],355,132,"#12131A");
+ x.fillStyle=(DESSINS[k].match(/<rect[^>]*fill="([^"]+)"/)||[])[1]||"#CFE3EF";x.fillRect(0,420,1080,660);x.drawImage(im,210,420,660,660);
+ x.fillStyle="#24366B";x.fillRect(0,1080,1080,270);
+ ajuster(`Pas loin ${de(PHILO[k2][0])}, en désaccord avec ${PHILO[adv][0]}.`,1185,60,"#fff");
+ ecrire("Et vous ?",70,1275,"600 38px "+CORPS,"#F9D9A8");const l=x.measureText("Et vous ?").width;
+ ecrire("klaidi-b.github.io/philosophia",96+l,1275,"500 34px "+CORPS,"#E6E9F4")}
+let fen;
+async function partager(k,k2,adv){
+ const n=PHILO[k][0],texte=NB(`J’ai fait le test de Philosophia, et je m’entendrais bien avec ${n}. Et vous, quel philosophe êtes-vous ?`),nom=`philosophia-test-${k}.png`;
+ if(!fen){fen=document.createElement("dialog");fen.className="partage";fen.setAttribute("aria-label","Partager mon résultat");document.body.append(fen);fen.addEventListener("click",e=>{if(e.target===fen)fen.close()})}
+ fen.innerHTML=`<canvas role="img" aria-label="Image à partager. Je m’entendrais bien avec ${n}."></canvas><div><button type="button" class="p" data-a="partager" hidden disabled>Partager</button><button type="button" data-a="image" disabled>Télécharger l’image</button><button type="button" data-a="lien">Copier le lien du test</button><button type="button" data-a="fermer">Fermer</button></div><p role="status"></p><input readonly hidden aria-label="Lien à copier" value="${LIEN}">`;
+ const $=s=>fen.querySelector(s),etat=$("p"),dire=t=>{etat.textContent=t},bt=a=>$(`[data-a="${a}"]`);let image,fichier;
+ $("div").addEventListener("click",async e=>{const a=e.target.dataset.a;
+  if(a==="fermer")fen.close();
+  if(a==="lien"){try{await navigator.clipboard.writeText(LIEN);dire("Lien copié")}catch(_){const c=$("input");c.hidden=false;c.focus();c.select();dire("Copiez ce lien pour l’envoyer.")}}
+  if(a==="partager"){try{await navigator.share(fichier?{files:[fichier],text:texte+" "+LIEN}:{text:texte,url:LIEN})}catch(err){if(err.name!=="AbortError")dire("Le partage n’est pas possible ici. Vous pouvez télécharger l’image ou copier le lien.")}}
+  if(a==="image"){const u=URL.createObjectURL(image),l=document.createElement("a");l.href=u;l.download=nom;l.click();setTimeout(()=>URL.revokeObjectURL(u),4000);dire("Image téléchargée")}});
+ if(navigator.share)bt("partager").hidden=false;
+ fen.showModal();const cv=$("canvas"),bi=bt("image"),bp=bt("partager");
+ try{await dessiner(cv,k,k2,adv);const o=atob(cv.toDataURL("image/png").split(",")[1]);image=new Blob([Uint8Array.from(o,c=>c.charCodeAt(0))],{type:"image/png"});bi.disabled=false;
+  try{const f=new File([image],nom,{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]}))fichier=f}catch(_){}}
+ catch(_){cv.remove();bi.remove();dire("L’image n’a pas pu être dessinée, mais vous pouvez envoyer le lien.")}
+ bp.disabled=false}
 boite.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  if("retour"in b.dataset){rep.pop();question()}
+ else if("partager"in b.dataset)partager(...issue);
  else if("encore"in b.dataset){suite.hidden=true;debut();question()}
  else{rep.push(+b.dataset.r);rep.length<TEST.length?question():resultat()}});
 suite.hidden=true;debut();question(true)})();
