@@ -116,3 +116,8 @@ dialog.chercher{border:0;border-radius:24px;padding:28px;width:min(680px,calc(10
 @media (max-width:640px){.ia>div{padding:26px 22px}.ia h2{font-size:34px}.dat li{grid-template-columns:minmax(0,1fr);gap:4px}}
 .ins{white-space:nowrap}
 @media (min-width:861px){.volet.v-q a[href="theme-ia.html"]{grid-column:1/-1;background:#D5D3F0;margin-bottom:6px}.volet.v-q a[href="theme-ia.html"]:hover{background:#C6C3EA}}
+.ct[hidden]{display:none}
+.ac .aussi{margin:22px 0 0}
+.rang{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;width:100%;margin:0 0 26px}
+.rang svg{display:block;width:100%;height:auto;border-radius:14px}
+@media (max-width:640px){.rang{gap:8px;margin-bottom:20px}.rang svg{border-radius:10px}}
