@@ -10,7 +10,7 @@
 
 </style>
 <!--h--><meta name="description" content="Des philosophes du monde entier répondent aux questions que tout le monde se pose, sur la liberté, la mort, la justice, l’amour ou les machines. Sans jargon, avec leurs désaccords."><meta property="og:title" content="La philosophie commence par une question"><meta property="og:description" content="Peut-on rire de tout ? La vie a-t-elle un sens ? Donnez votre avis, puis découvrez ce que les grands philosophes en pensaient, à travers des histoires, des dilemmes moraux et des dialogues imaginaires."><meta property="og:type" content="website"><meta property="og:url" content="https://klaidi-b.github.io/philosophia/"><meta property="og:site_name" content="Philosophia"><meta property="og:image" content="https://klaidi-b.github.io/philosophia/images/partage/accueil.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="La philosophie commence par une question, avec un dessin de la page"><meta name="twitter:card" content="summary_large_image"><meta property="og:locale" content="fr_CH"><meta name="theme-color" content="#F4F2ED">
-<link rel="icon" href="images/icone.svg" type="image/svg+xml"><link rel="stylesheet" href="interface.css"><script>try{document.documentElement.dataset.t=localStorage.getItem("taille")||"1"}catch(e){}</script><!--/h-->
+<link rel="icon" href="images/icone.svg" type="image/svg+xml"><link rel="stylesheet" href="interface.css"><script>try{document.documentElement.dataset.t=localStorage.getItem("taille")||"1"}catch(e){}</script><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icones/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Philosophia"><!--/h-->
 </head>
 <body>
 <header class="ht"><a class="evit" href="#contenu">Aller au contenu</a><div class="barre"><a class="nom" href="index.html">Philosophia</a>
@@ -41,6 +41,8 @@
 <p class="act"><a class="bouton" href="socrate-et-confucius.html">Écouter leur conversation</a><a class="lien" href="dialogues.html">Les autres rencontres</a></p></div><img src="images/socrate-et-confucius.svg" width="340" height="320" alt="" loading="lazy"></div></section>
 <section class="bl" id="parcours"><div class="titre-l"><h2>Un sujet à suivre en quatre étapes</h2><a class="lien" href="parcours.html">Tous les parcours</a></div>
 <div class="cts"><a class="ct" href="vivre-sans-craindre-la-mort.html"><span class="vis"><img src="images/vivre-sans-craindre-la-mort.svg" width="340" height="320" alt="" loading="lazy"></span><span class="tx"><small>Parcours en quatre étapes</small><h3>Vivre sans craindre la mort</h3><span class="ph">Épicure et Lucrèce pensent que l’on peut se libérer de cette peur en réfléchissant. Pascal n’en est pas convaincu.</span></span></a><a class="ct" href="maitre-de-ma-vie.html"><span class="vis"><img src="images/maitre-de-ma-vie.svg" width="340" height="320" alt="" loading="lazy"></span><span class="tx"><small>Parcours en quatre étapes</small><h3><span class="ins">Suis-je</span> maître de ma vie ?</h3><span class="ph">Nous croyons choisir notre vie et savoir qui nous sommes. Avons-nous raison d’en être aussi sûrs ?</span></span></a><a class="ct" href="une-societe-juste.html"><span class="vis"><img src="images/une-societe-juste.svg" width="340" height="320" alt="" loading="lazy"></span><span class="tx"><small>Parcours en quatre étapes</small><h3>Qu’est-ce qu’une société juste ?</h3><span class="ph">D’où vient l’inégalité, quelles différences peut-on accepter, et qui devrait écrire les règles ?</span></span></a></div></section>
+<section class="bl" id="installer" hidden><h2>Philosophia sur votre téléphone</h2>
+<p>Le site s’installe comme une application, avec son icône sur l’écran d’accueil. Ouvrez-le une première fois avec du réseau, et vous pourrez ensuite le lire sans connexion.</p></section>
 </main>
 <aside class="famille" aria-label="Un site de la même famille"><style>
 .famille{max-width:1200px;margin:72px auto 32px;padding:0 20px}
@@ -64,5 +66,5 @@ cs.forEach((b,i)=>b.onclick=()=>{cs.forEach(y=>y.setAttribute("aria-pressed",Str
 document.getElementById("autre").onclick=()=>{n=(n+1)%JA.length;poser()};poser();
 {const c=[...document.querySelectorAll("#envies .ct")],m=document.getElementById("melange");let k=0;m.hidden=false;m.onclick=()=>{k=(k+3)%c.length;c.forEach((a,i)=>a.hidden=i<k||i>=k+3)}}
 </script>
-<!--s--><script src="recherche.js" defer></script><script src="site.js" defer></script><!--/s-->
+<!--s--><script src="recherche.js" defer></script><script src="site.js" defer></script><script src="installer.js" defer></script><!--/s-->
 </body></html>

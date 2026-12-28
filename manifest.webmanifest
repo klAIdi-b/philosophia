@@ -1,0 +1,25 @@
+{
+  "id": "/philosophia/",
+  "name": "Philosophia",
+  "short_name": "Philosophia",
+  "description": "Des philosophes du monde entier répondent aux questions que tout le monde se pose.",
+  "lang": "fr-CH",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F4F2ED",
+  "theme_color": "#F4F2ED",
+  "categories": ["education", "books"],
+  "icons": [
+    {"src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icones/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Les questions", "url": "questions.html"},
+    {"name": "Portraits", "url": "portraits.html"},
+    {"name": "Dilemmes", "url": "dilemmes.html"}
+  ]
+}

@@ -13,7 +13,7 @@
 dl{margin:0;max-width:760px}dl div{border-top:1px solid var(--line);padding:22px 0;scroll-margin-top:10px}dl div:target{background:#fff;margin:0 -18px;padding:22px 18px;border-radius:14px}dt{font:400 31px/1.1 var(--titre);color:var(--nuit);margin-bottom:.3em}dd{margin:0}
 </style>
 <!--h--><meta name="description" content="Certains mots de la philosophie font peur, et d’autres n’ont pas le même sens que dans la vie courante. En voici quarante-quatre, expliqués sans jargon."><meta property="og:title" content="Les mots de la philosophie"><meta property="og:description" content="Certains mots de la philosophie font peur, et d’autres n’ont pas le même sens que dans la vie courante. En voici quarante-quatre, expliqués sans jargon."><meta property="og:type" content="website"><meta property="og:url" content="https://klaidi-b.github.io/philosophia/mots.html"><meta property="og:site_name" content="Philosophia"><meta property="og:image" content="https://klaidi-b.github.io/philosophia/images/partage/mots.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Les mots de la philosophie, avec un dessin de la page"><meta name="twitter:card" content="summary_large_image"><meta property="og:locale" content="fr_CH"><meta name="theme-color" content="#F4F2ED">
-<link rel="icon" href="images/icone.svg" type="image/svg+xml"><link rel="stylesheet" href="interface.css"><script>try{document.documentElement.dataset.t=localStorage.getItem("taille")||"1"}catch(e){}</script><!--/h-->
+<link rel="icon" href="images/icone.svg" type="image/svg+xml"><link rel="stylesheet" href="interface.css"><script>try{document.documentElement.dataset.t=localStorage.getItem("taille")||"1"}catch(e){}</script><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icones/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Philosophia"><!--/h-->
 </head>
 <body>
 <header class="ht"><a class="evit" href="#contenu">Aller au contenu</a><div class="barre"><a class="nom" href="index.html">Philosophia</a>
@@ -87,5 +87,5 @@ dl{margin:0;max-width:760px}dl div{border-top:1px solid var(--line);padding:22px
 const n=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(),L=[...document.querySelectorAll("#mots>div")];
 document.getElementById("filtre").addEventListener("input",e=>{const q=n(e.target.value.trim());let v=0;const t=L.filter(x=>n(x.querySelector("dt").textContent).includes(q)),r=t.length?t:L.filter(x=>n(x.textContent).includes(q));L.forEach(x=>{const o=r.includes(x);x.hidden=!o;v+=o});document.getElementById("rien").hidden=v>0});
 </script>
-<!--s--><script src="recherche.js" defer></script><script src="site.js" defer></script><!--/s-->
+<!--s--><script src="recherche.js" defer></script><script src="site.js" defer></script><script src="installer.js" defer></script><!--/s-->
 </body></html>

@@ -15,7 +15,7 @@
 @media (max-width:640px){.dil{padding:24px 20px}.dil h2{font-size:32px}.ch{flex-direction:column}.ch button{flex:none;width:100%}.rep{grid-template-columns:1fr;gap:12px;padding:20px 18px}.rep svg{width:72px}.garder{padding:20px 18px}}
 </style>
 <!--h--><meta name="description" content="Dans chaque situation, vous devez faire un choix, et aucune réponse n’est parfaite. Un philosophe qui n’est pas d’accord vous répond, puis la situation se complique. Vous pouvez changer d’avis à tout moment."><meta property="og:title" content="Dilemmes"><meta property="og:description" content="Dans chaque situation, vous devez faire un choix, et aucune réponse n’est parfaite. Un philosophe qui n’est pas d’accord vous répond, puis la situation se complique. Vous pouvez changer d’avis à tout moment."><meta property="og:type" content="website"><meta property="og:url" content="https://klaidi-b.github.io/philosophia/dilemmes.html"><meta property="og:site_name" content="Philosophia"><meta property="og:image" content="https://klaidi-b.github.io/philosophia/images/partage/dilemmes.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Dilemmes, avec un dessin de la page"><meta name="twitter:card" content="summary_large_image"><meta property="og:locale" content="fr_CH"><meta name="theme-color" content="#F4F2ED">
-<link rel="icon" href="images/icone.svg" type="image/svg+xml"><link rel="stylesheet" href="interface.css"><script>try{document.documentElement.dataset.t=localStorage.getItem("taille")||"1"}catch(e){}</script><!--/h-->
+<link rel="icon" href="images/icone.svg" type="image/svg+xml"><link rel="stylesheet" href="interface.css"><script>try{document.documentElement.dataset.t=localStorage.getItem("taille")||"1"}catch(e){}</script><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icones/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Philosophia"><!--/h-->
 </head>
 <body>
 <header class="ht"><a class="evit" href="#contenu">Aller au contenu</a><div class="barre"><a class="nom" href="index.html">Philosophia</a>
@@ -128,5 +128,5 @@ document.querySelectorAll(".dil").forEach(s=>s.addEventListener("click",e=>{cons
 if(g.classList.contains("un")){s.querySelectorAll(".voie").forEach(v=>v.hidden=v.dataset.v!==b.dataset.j);s.querySelectorAll(".deux button").forEach(x=>x.setAttribute("aria-pressed","false"));s.querySelectorAll(".suite,.fond").forEach(x=>x.hidden=true)}
 else{g.parentNode.querySelectorAll(".suite").forEach(x=>x.hidden=x.dataset.s!==b.dataset.j);s.querySelector(".fond").hidden=false}}));
 </script>
-<!--s--><script src="recherche.js" defer></script><script src="site.js" defer></script><!--/s-->
+<!--s--><script src="recherche.js" defer></script><script src="site.js" defer></script><script src="installer.js" defer></script><!--/s-->
 </body></html>

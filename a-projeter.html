@@ -21,7 +21,7 @@ p,li,button,a{font-size:clamp(18px,1.500vw,28px);line-height:1.45}
 .res+p{margin:26px 0 0}.pied{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px clamp(20px,4vw,64px) 26px}button:focus-visible,a:focus-visible{outline:3px solid #E8601C;outline-offset:3px}
 @media (max-width:760px){.dx{grid-template-columns:1fr}.pied span{display:none}main{justify-content:flex-start}}@media (prefers-reduced-motion:reduce){.bar i{transition:none}}</style>
 <!--h--><meta name="description" content="Un écran pour faire voter un groupe, lui laisser le temps de discuter, puis le faire voter à nouveau."><meta property="og:title" content="À projeter"><meta property="og:description" content="Un écran pour faire voter un groupe, lui laisser le temps de discuter, puis le faire voter à nouveau."><meta property="og:type" content="website"><meta property="og:url" content="https://klaidi-b.github.io/philosophia/a-projeter.html"><meta property="og:site_name" content="Philosophia"><meta property="og:image" content="https://klaidi-b.github.io/philosophia/images/partage/a-projeter.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="À projeter, avec un dessin de la page"><meta name="twitter:card" content="summary_large_image"><meta property="og:locale" content="fr_CH"><meta name="theme-color" content="#F4F2ED">
-<link rel="icon" href="images/icone.svg" type="image/svg+xml"><script>try{document.documentElement.dataset.t=localStorage.getItem("taille")||"1"}catch(e){}</script><!--/h-->
+<link rel="icon" href="images/icone.svg" type="image/svg+xml"><script>try{document.documentElement.dataset.t=localStorage.getItem("taille")||"1"}catch(e){}</script><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icones/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Philosophia"><!--/h-->
 </head>
 <body>
 <div class="pt"><a href="en-classe.html">Retour à En classe</a><button type="button" class="b" id="pe">Plein écran</button></div>
@@ -52,4 +52,4 @@ const b2=()=>{const b=$('[data-t="go"]');if(b)b.textContent=t?"Pause":"Démarrer
 $("#av").onclick=()=>aller(e-1);$("#ap").onclick=()=>aller(e+1);
 $("#pe").onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
 document.addEventListener("keydown",x=>{if(e===0||x.target.closest("a"))return;if(x.key==="ArrowRight"||x.key==="PageDown"){x.preventDefault();aller(e+1)}if(x.key==="ArrowLeft"||x.key==="PageUp"){x.preventDefault();aller(e-1)}});rendre();</script>
-</body></html>
+<script src="installer.js" defer></script></body></html>
