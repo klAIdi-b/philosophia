@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>À projeter | Philosophia</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="sujet.css">
+<style>:root{color-scheme:light}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--corps);min-height:100vh;display:flex;flex-direction:column}
+[hidden]{display:none!important}.pt{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px clamp(20px,4vw,64px)}.pt a{font-weight:600;color:var(--nuit)}.pt span{color:var(--soft)}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;width:min(1400px,100%);box-sizing:border-box;margin:0 auto;padding:12px clamp(20px,4vw,64px) 24px}
+h1{font:400 clamp(32px,4.600vw,76px)/1.1 var(--titre);color:var(--nuit);margin:0 0 .5em;text-wrap:balance}h1.pet{font-size:clamp(26px,2.800vw,46px)}
+p,li,button,a{font-size:clamp(18px,1.500vw,28px);line-height:1.45}
+.ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px}.ch button{text-align:left;min-height:88px;padding:18px 22px;border:1px solid var(--line);border-radius:18px;background:#fff;color:var(--ink);font-family:inherit;font-size:clamp(17px,1.200vw,22px);cursor:pointer}.ch button:hover{border-color:var(--nuit)}
+.dx{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,32px)}.camp{padding:clamp(18px,2.200vw,36px);background:#fff;border:1px solid var(--line);border-radius:26px}.camp h2{margin:0;font:400 clamp(30px,3.600vw,60px)/1.1 var(--titre);color:var(--nuit)}
+.ct-v{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}.ct-v output{font:400 clamp(56px,8vw,130px)/1 var(--titre);font-variant-numeric:tabular-nums}.ct-v button{width:clamp(54px,5vw,84px);height:clamp(54px,5vw,84px);border-radius:50%;border:2px solid var(--nuit);background:#fff;color:var(--nuit);font-size:34px;line-height:1;cursor:pointer}
+.arg{display:grid;grid-template-columns:clamp(72px,8vw,130px) minmax(0,1fr);gap:20px;align-items:start}.arg svg{width:100%;border-radius:22px}.arg b{display:block;font-size:clamp(20px,1.700vw,32px)}.arg p{margin:6px 0 0}
+.mt{font:400 clamp(90px,17vw,260px)/1 var(--titre);color:var(--nuit);font-variant-numeric:tabular-nums;margin:0}.rg{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.b{min-height:58px;padding:0 28px;border-radius:14px;border:2px solid var(--nuit);background:#fff;color:var(--nuit);font-family:inherit;font-weight:600;cursor:pointer}.b.p{background:var(--nuit);color:#fff}.b:disabled{opacity:.35;cursor:default}
+.res{display:grid;gap:26px}.res b{display:block;margin-bottom:8px;font-size:clamp(18px,1.500vw,28px)}.bar{display:flex;height:clamp(56px,7vw,100px);border-radius:16px;overflow:hidden;background:var(--line)}.bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:600;font-size:clamp(17px,1.500vw,28px);white-space:nowrap;overflow:hidden;transition:flex-basis .5s}.bar i:first-child{background:var(--nuit);color:#fff}.bar i:last-child{background:#F6C89A;color:#12131A}
+.res+p{margin:26px 0 0}.pied{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px clamp(20px,4vw,64px) 26px}button:focus-visible,a:focus-visible{outline:3px solid #E8601C;outline-offset:3px}
+@media (max-width:760px){.dx{grid-template-columns:1fr}.pied span{display:none}main{justify-content:flex-start}}@media (prefers-reduced-motion:reduce){.bar i{transition:none}}</style>
+<!--h--><meta name="description" content="Un écran pour faire voter un groupe, lui laisser le temps de discuter, puis le faire voter à nouveau."><meta property="og:title" content="À projeter"><meta property="og:description" content="Un écran pour faire voter un groupe, lui laisser le temps de discuter, puis le faire voter à nouveau."><meta property="og:type" content="website"><meta property="og:url" content="https://klaidi-b.github.io/philosophia/a-projeter.html"><meta property="og:site_name" content="Philosophia"><meta property="og:image" content="https://klaidi-b.github.io/philosophia/images/partage/en-classe.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="À projeter, avec un dessin de la page"><meta name="twitter:card" content="summary_large_image"><meta property="og:locale" content="fr_CH"><meta name="theme-color" content="#F4F2ED">
+<link rel="icon" href="images/icone.svg" type="image/svg+xml"><script>try{document.documentElement.dataset.t=localStorage.getItem("taille")||"1"}catch(e){}</script><!--/h-->
+</head>
+<body>
+<div class="pt"><a href="en-classe.html">Retour à En classe</a><button type="button" class="b" id="pe">Plein écran</button></div>
+<main id="contenu" tabindex="-1" style="outline:none"></main>
+<div class="pied"><button type="button" class="b" id="av">Revenir</button><span id="ou"></span><button type="button" class="b p" id="ap">Continuer</button></div>
+<script src="personnages.js"></script><script src="jour.js"></script>
+<script>const $=s=>document.querySelector(s),m=$("main"),NOMS=["Le choix","La question","Premier vote","À deux","Les arguments","Second vote","Le résultat"];
+let q=null,e=0,v=[[0,0],[0,0]],vus=[false,false],reste=120,t=null;
+const h=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;"),mm=n=>Math.floor(n/60)+":"+String(n%60).padStart(2,"0"),stop=()=>{clearInterval(t);t=null};
+const vote=i=>`<h1 class="pet">${h(q.q)}</h1><div class="dx">${["Oui","Non"].map((c,k)=>`<div class="camp"><h2>${c}</h2><div class="ct-v"><button type="button" data-v="${k}" data-d="-1" aria-label="Retirer une voix à ${c}">−</button><output aria-live="polite">${v[i][k]}</output><button type="button" data-v="${k}" data-d="1" aria-label="Ajouter une voix à ${c}">+</button></div></div>`).join("")}</div>`;
+const barre=(n,a)=>{const s=a[0]+a[1];return `<div><b>${n}</b>${s?`<div class="bar" role="img" aria-label="${a[0]} oui et ${a[1]} non"><i style="flex-basis:${a[0]/s*100}%">${a[0]?"Oui "+a[0]:""}</i><i style="flex-basis:${a[1]/s*100}%">${a[1]?"Non "+a[1]:""}</i></div>`:"<p>Aucune voix n’a été comptée.</p>"}</div>`};
+const vue=[()=>`<h1 class="pet">Quelle question voulez-vous poser\u202f?</h1><div class="ch">${JOUR.map((x,i)=>`<button type="button" data-q="${i}">${h(x.q)}</button>`).join("")}</div>`,
+()=>`<h1>${h(q.q)}</h1><p>Réfléchissez seul pendant une minute, sans parler. Notez votre réponse et une raison.</p>`,
+()=>vote(0),
+()=>`<h1 class="pet">Expliquez votre raison à votre voisin, puis écoutez la sienne.</h1><p class="mt" role="timer">${mm(reste)}</p><div class="rg"><button type="button" class="b p" data-t="go">${t?"Pause":"Démarrer"}</button><button type="button" class="b" data-t="120">2 minutes</button><button type="button" class="b" data-t="180">3 minutes</button><button type="button" class="b" data-t="300">5 minutes</button></div>`,
+()=>`<h1 class="pet">${h(q.q)}</h1><div class="dx">${q.c.map((c,k)=>`<div class="camp"><h2>${["Oui","Non"][k]}</h2>${vus[k]?`<div class="arg" style="margin-top:18px"><svg viewBox="0 0 160 160" aria-hidden="true">${DESSINS[c.k]||""}</svg><div><b>${h(c.a)}</b><p>${h(c.r)}</p></div></div>`:`<div class="rg"><button type="button" class="b" data-a="${k}">Lire l’argument</button></div>`}</div>`).join("")}</div>`,
+()=>vote(1),
+()=>`<h1 class="pet">${h(q.q)}</h1><div class="res">${barre("Avant la discussion",v[0])}${barre("Après la discussion",v[1])}</div><p>Quel argument a compté pour vous, que vous ayez changé d’avis ou non\u202f?</p><div class="rg"><a href="${q.l}">Lire la page sur cette question</a></div>`];
+const rendre=()=>{m.innerHTML=vue[e]();$("#av").disabled=e===0;$("#ap").hidden=e===0;$("#ap").textContent=e===6?"Autre question":"Continuer";$("#ou").textContent=e?`Étape ${e} sur 6. ${NOMS[e]}`:"";};
+const aller=n=>{stop();if(n>6){n=0}if(n===0){q=null;v=[[0,0],[0,0]];vus=[false,false];reste=120}if(n>0&&!q)return;e=n;rendre();scrollTo(0,0);m.focus()};
+m.onclick=x=>{const b=x.target.closest("button");if(!b)return;const d=b.dataset;
+if(d.q!==undefined){q=JOUR[+d.q];aller(1)}
+else if(d.v!==undefined){const i=e===2?0:1;v[i][+d.v]=Math.max(0,v[i][+d.v]+ +d.d);b.parentNode.querySelector("output").textContent=v[i][+d.v]}
+else if(d.a!==undefined){vus[+d.a]=true;rendre()}
+else if(d.t==="go"){if(t)stop();else{if(!reste)reste=120;t=setInterval(()=>{reste--;$(".mt").textContent=mm(reste);if(reste<=0){stop();b2()}},1000)}b2()}
+else if(d.t){stop();reste=+d.t;rendre()}};
+const b2=()=>{const b=$('[data-t="go"]');if(b)b.textContent=t?"Pause":"Démarrer"};
+$("#av").onclick=()=>aller(e-1);$("#ap").onclick=()=>aller(e+1);
+$("#pe").onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
+document.addEventListener("keydown",x=>{if(e===0||x.target.closest("a"))return;if(x.key==="ArrowRight"||x.key==="PageDown"){x.preventDefault();aller(e+1)}if(x.key==="ArrowLeft"||x.key==="PageUp"){x.preventDefault();aller(e-1)}});rendre();</script>
+</body></html>
