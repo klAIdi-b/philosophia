@@ -1,5 +1,5 @@
 /* Menus, taille du texte, progression, sommaire et mots expliqués. Utilise INDEX (recherche.js) et DESSINS (personnages.js). */
-(()=>{const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],ht=$(".ht"),mn=$(".mn"),bg=$(".burger"),grand=matchMedia("(min-width:941px)");
+(()=>{const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],ht=$(".ht"),mn=$(".mn"),bg=$(".burger"),grand=matchMedia("(min-width:1041px)");
 // menus
 const fermer=sauf=>$$(".menu").forEach(b=>{if(b!==sauf){b.setAttribute("aria-expanded","false");b.nextElementSibling.hidden=true}});
 const panneau=o=>{mn.classList.toggle("ouvert",o);bg.setAttribute("aria-expanded",String(o));bg.textContent=o?"Fermer":"Menu"};
