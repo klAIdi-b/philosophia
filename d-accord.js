@@ -56,7 +56,7 @@ const PAIRES=[
 ],
 "x": "Ces personnes ont désobéi à la loi parce qu’elle était injuste. Si elles ont bien agi, il ne faut pas toujours obéir.",
 "r": [
-"On peut donc désobéir, et il faut dire à partir de quand. Beaucoup de gens trouvent injuste une loi qui les dérange. Martin Luther King proposait une limite. Celui qui désobéit doit le faire ouvertement, sans violence, et accepter d’aller en prison. Ceux qui cachaient des Juifs ne pouvaient évidemment pas agir ouvertement.",
+"On peut donc désobéir, et il faut dire à partir de quand. Beaucoup de gens trouvent injuste une loi qui les dérange. Martin Luther King proposait une limite. Celui qui désobéit doit le faire ouvertement, sans haine, et accepter d’aller en prison. Ceux qui cachaient des Juifs ne pouvaient évidemment pas agir ouvertement.",
 "Vous maintenez que la loi passe avant tout, même dans ce cas. C’est une position très difficile à défendre, car elle donne raison à ceux qui obéissaient. Peu de philosophes vous suivraient jusque-là. Même Hobbes, qui craignait le désordre plus que tout, reconnaissait à chacun le droit de sauver sa propre vie.",
 "Vous pensez peut-être que la règle vaut presque toujours, et qu’il s’agissait d’un cas extrême. Ou bien qu’une loi aussi injuste n’est plus vraiment une loi. Dans les deux cas, votre première réponse demandait une exception, et c’est à vous d’en donner la limite."
 ],
