@@ -1,12 +1,18 @@
 /* Personnages : dessins originaux, au même format que ceux d’Œconomia (160 × 160, aplats). */
 const N="#12131A";
-const yeux=(y)=>`<circle cx="66" cy="${y}" r="3.6" fill="${N}"/><circle cx="94" cy="${y}" r="3.6" fill="${N}"/>`;
-const trait=(d,w,c)=>`<path d="${d}" fill="none" stroke="${c||N}" stroke-width="${w||3}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const OM="#6B2E1A";
+const oeil=(x,y)=>`<path d="M${x-6.6} ${y+.4}q6.600-5.600 13.200 0-6.600 5-13.200 0z" fill="#fff"/><circle cx="${x}" cy="${y}" r="3.500" fill="${N}"/><circle cx="${x+1.2}" cy="${y-1.3}" r="1" fill="#fff"/><path d="M${x-6.6} ${y+.2}q6.600-5.800 13.200 0" fill="none" stroke="${N}" stroke-width="1.700" stroke-linecap="round"/>`;
+const yeux=(y)=>oeil(66,y)+oeil(94,y);
+const ligne=(d,w,c)=>`<path d="${d}" fill="none" stroke="${c||N}" stroke-width="${w||3}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const trait=(d,w,c)=>{let m;
+ if(!c&&(m=d.match(/^M(7[89]|8[0-3]) (\d+)v(\d+)h(-?)\d+$/))){const y=+m[2],b=y+ +m[3],k=m[4]?-1:1;return `<path d="M81 ${y-1}q1 ${b-y-6} 7 ${b-y-2}-2 5-8 5z" fill="${OM}" opacity=".17"/><path d="M74.500 ${b-1}q5.500 5 11 0" fill="none" stroke="${OM}" stroke-width="2.300" stroke-linecap="round" opacity=".6"/>`}
+ if(!c&&(m=d.match(/^M(6\d|7\d) (9[3-9]|10\d)[qh]/)))return ligne(d,2.8,"#7C2D27")+`<path d="M74 ${+m[2]+8}q6 2.500 12 0" fill="none" stroke="${OM}" stroke-width="2.200" stroke-linecap="round" opacity=".22"/>`;
+ return ligne(d,w,c)};
 const fond=(c)=>`<rect width="160" height="160" fill="${c}"/>`;
-const buste=(c)=>`<path d="M12 160c2-30 26-42 68-42s66 12 68 42z" fill="${c}"/>`;
-const cou=(c)=>`<path d="M66 98h28v20q-14 12-28 0z" fill="${c}"/>`;
-const visage=(c)=>`<path d="M47 62c0-24 14-34 33-34s33 10 33 34v18c0 20-15 34-33 34S47 100 47 80z" fill="${c}"/>`;
-const oreilles=(c)=>`<circle cx="46" cy="77" r="8" fill="${c}"/><circle cx="114" cy="77" r="8" fill="${c}"/>`;
+const buste=(c)=>`<path d="M8 160c1-25 16-34 38-39 10-2 17-5 20-9h28c3 4 10 7 20 9 22 5 37 14 38 39z" fill="${c}"/><path d="M114 121c22 5 37 14 38 39h-34c4-14 3-28-4-39z" fill="#0B0D1C" opacity=".14"/><path d="M34 160q0-12-5-20M126 160q0-12 5-20" fill="none" stroke="#0B0D1C" stroke-width="2" stroke-linecap="round" opacity=".22"/>`;
+const cou=(c)=>`<path d="M65 96h30v22q-15 14-30 0z" fill="${c}"/><path d="M65 104q15 18 30 0v7q-15 14-30 0z" fill="${OM}" opacity=".22"/>`;
+const visage=(c)=>`<path d="M47 62c0-24 14-34 33-34s33 10 33 34v14c0 13-5 23-13 31-6 6-12 9-20 9s-14-3-20-9c-8-8-13-18-13-31z" fill="${c}"/><path d="M96 31c11 5 17 15 17 31v14c0 13-5 23-13 31-6 6-12 9-20 9 16-10 24-24 24-44 0-17-2-30-8-41z" fill="${OM}" opacity=".13"/><ellipse cx="58" cy="91" rx="7" ry="4.500" fill="#E0564A" opacity=".17"/><ellipse cx="101" cy="91" rx="7" ry="4.500" fill="#E0564A" opacity=".17"/>`;
+const oreilles=(c)=>`<circle cx="46" cy="77" r="8" fill="${c}"/><circle cx="114" cy="77" r="8" fill="${c}"/><path d="M42 74q5 0 4 7M118 74q-5 0-4 7" fill="none" stroke="${OM}" stroke-width="2" stroke-linecap="round" opacity=".4"/>`;
 const DESSINS={
  kant:`${fond("#B9C6EA")}<path d="M112 88q22 6 16 34l-14 4z" fill="#E4E0D8"/>${buste("#6B4A35")}<path d="M61 108q19 12 38 0l2 16-11 8 4 20-14 8-14-8 4-20-11-8z" fill="#fff"/>${trait("M70 126q10 6 20 0",2)}
   ${cou("#DFA27C")}${visage("#F5CBAE")}
