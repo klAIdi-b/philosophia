@@ -127,4 +127,4 @@ dialog.chercher{border:0;border-radius:24px;padding:28px;width:min(680px,calc(10
 #installer p{margin:12px 0 20px;max-width:620px;font-size:18px;line-height:1.5}#installer .bouton{border:0}
 .feuille .inst{counter-reset:e;font-size:18px;line-height:1.45}.feuille .inst li{counter-increment:e;display:grid;grid-template-columns:32px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.feuille .inst li::before{content:counter(e);font:400 27px/1 var(--titre);color:var(--nuit)}
 
-/*gi*/.pd{grid-template-columns:1.1fr repeat(5,1fr);gap:24px}@media (max-width:1080px){.menu{padding:0 7px}.pd{grid-template-columns:repeat(3,1fr)}}@media (max-width:640px){.pd{grid-template-columns:1fr 1fr}}@media (min-width:1041px){.volet.v-i{width:250px}}
+/*gi*/.pd{grid-template-columns:1.1fr repeat(5,1fr);gap:24px}@media (min-width:1041px) and (max-width:1190px){.menu{padding:0 7px;font-size:15px}.ht .barre{gap:12px}}@media (max-width:1080px){.pd{grid-template-columns:repeat(3,1fr)}}@media (max-width:640px){.pd{grid-template-columns:1fr 1fr}}@media (min-width:1041px){.volet.v-i{width:250px}}
