@@ -2,7 +2,7 @@
    Avec du réseau, le site affiche toujours la version en ligne. Sans réseau, il affiche la dernière copie gardée.
    Rien à changer ici quand on modifie ou ajoute une page. Rien n'est envoyé nulle part. */
 const CACHE = "philosophia-1", BASE = new URL("./", self.location).href, DELAI = 4000;
-const DEBUT = ["./", "hors-connexion.html", "sujet.css", "interface.css", "site.js", "installer.js", "recherche.js", "personnages.js", "jour.js", "parcours.js", "manifest.webmanifest", "polices/geist.woff2", "polices/instrument-serif-romain.woff2", "images/icone.svg", "icones/icone-192.png"];
+const DEBUT = ["./", "hors-connexion.html", "sujet.css", "interface.css", "site.js", "installer.js", "recherche.js", "personnages.js", "jour.js", "semaine.js", "parcours.js", "manifest.webmanifest", "polices/geist.woff2", "polices/instrument-serif-romain.woff2", "images/icone.svg", "icones/icone-192.png"];
 
 /* Une seule copie par page : sans ?parcours=, avec .html, et l'accueil sous son adresse courte */
 const cle = u => { u = new URL(u, BASE); let p = u.pathname; if (p.endsWith("/index.html")) p = p.slice(0, -10); else if (!p.endsWith("/") && !/\.[a-z0-9]+$/i.test(p)) p += ".html"; return u.origin + p; };
